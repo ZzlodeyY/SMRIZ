@@ -1,0 +1,40 @@
+@prefix : <http://www.semanticweb.org/student/ontologies/2025/12/task2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/student/ontologies/2025/12/task2> a owl:Ontology .
+
+:Человек a owl:Class ;
+  rdfs:label "Человек"@ru ;
+  rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :ИмеетРодителя ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Человек
+  ] .
+
+:ИмеетРодителя a owl:ObjectProperty , owl:FunctionalProperty , owl:IrreflexiveProperty ;
+  rdfs:domain :Человек ;
+  rdfs:range :Человек ;
+  rdfs:label "ИмеетРодителя"@ru ;
+  rdfs:subPropertyOf :ЯвляетсяПотомком .
+
+:ЯвляетсяРодителемДля a owl:ObjectProperty ;
+  owl:inverseOf :ИмеетРодителя ;
+  rdfs:domain :Человек ;
+  rdfs:range :Человек ;
+  rdfs:label "ЯвляетсяРодителемДля"@ru ;
+  rdfs:subPropertyOf :ЯвляетсяПредком .
+
+:ЯвляетсяПредком a owl:ObjectProperty , owl:TransitiveProperty ;
+  rdfs:domain :Человек ;
+  rdfs:range :Человек ;
+  rdfs:label "ЯвляетсяПредком"@ru .
+
+:ЯвляетсяПотомком a owl:ObjectProperty , owl:TransitiveProperty ;
+  owl:inverseOf :ЯвляетсяПредком ;
+  rdfs:domain :Человек ;
+  rdfs:range :Человек ;
+  rdfs:label "ЯвляетсяПотомком"@ru .

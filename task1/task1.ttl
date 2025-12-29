@@ -1,0 +1,82 @@
+@prefix : <http://www.semanticweb.org/student/ontologies/2025/12/task1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/student/ontologies/2025/12/task1> a owl:Ontology .
+
+:Engineer a owl:Class ; rdfs:label "Инженер"@ru .
+:EngineeringTask a owl:Class ; rdfs:label "Инженерная задача"@ru .
+:Method a owl:Class ; rdfs:label "Метод решения"@ru .
+:Model a owl:Class ; rdfs:label "Модель"@ru .
+:Tool a owl:Class ; rdfs:label "Инструмент"@ru .
+:Parameter a owl:Class ; rdfs:label "Параметр"@ru .
+:Result a owl:Class ; rdfs:label "Результат"@ru .
+
+:solves a owl:ObjectProperty ;
+  rdfs:domain :Engineer ; rdfs:range :EngineeringTask ; rdfs:label "решает"@ru .
+
+:usesMethod a owl:ObjectProperty ;
+  rdfs:domain :EngineeringTask ; rdfs:range :Method ; rdfs:label "использует метод"@ru .
+
+:usesTool a owl:ObjectProperty ;
+  rdfs:domain :EngineeringTask ; rdfs:range :Tool ; rdfs:label "использует инструмент"@ru .
+
+:basedOnModel a owl:ObjectProperty ;
+  rdfs:domain :Method ; rdfs:range :Model ; rdfs:label "основан на модели"@ru .
+
+:hasParameter a owl:ObjectProperty ;
+  rdfs:domain :EngineeringTask ; rdfs:range :Parameter ; rdfs:label "имеет параметр"@ru .
+
+:producesResult a owl:ObjectProperty ;
+  rdfs:domain :EngineeringTask ; rdfs:range :Result ; rdfs:label "даёт результат"@ru .
+
+:unit a owl:DatatypeProperty ;
+  rdfs:domain :Parameter ; rdfs:range xsd:string ; rdfs:label "единица"@ru .
+
+:value a owl:DatatypeProperty ;
+  rdfs:domain :Parameter ; rdfs:range xsd:double ; rdfs:label "значение"@ru .
+
+:conclusion a owl:DatatypeProperty ;
+  rdfs:domain :Result ; rdfs:range xsd:string ; rdfs:label "вывод"@ru .
+
+:IvanSmirnov a :Engineer ;
+  rdfs:label "Смирнов И.И."@ru ;
+  :solves :PumpSelectionTask , :BeamStrengthTask .
+
+:PumpSelectionTask a :EngineeringTask ;
+  rdfs:label "Подбор насоса"@ru ;
+  :usesMethod :AnalyticalCalculation ;
+  :usesTool :MATLAB ;
+  :hasParameter :FlowRate , :RequiredHead ;
+  :producesResult :PumpResult .
+
+:BeamStrengthTask a :EngineeringTask ;
+  rdfs:label "Расчёт прочности балки"@ru ;
+  :usesMethod :FiniteElementMethod ;
+  :usesTool :ANSYS ;
+  :hasParameter :BeamLength , :DistributedLoad ;
+  :producesResult :StressResult .
+
+:AnalyticalCalculation a :Method ;
+  rdfs:label "Аналитический расчёт"@ru ;
+  :basedOnModel :BernoulliModel .
+
+:FiniteElementMethod a :Method ;
+  rdfs:label "Метод конечных элементов"@ru ;
+  :basedOnModel :LinearElasticityModel .
+
+:BernoulliModel a :Model ; rdfs:label "Модель Бернулли"@ru .
+:LinearElasticityModel a :Model ; rdfs:label "Линейная упругость"@ru .
+
+:MATLAB a :Tool ; rdfs:label "MATLAB"@ru .
+:ANSYS a :Tool ; rdfs:label "ANSYS"@ru .
+
+:FlowRate a :Parameter ; rdfs:label "Расход"@ru ; :unit "m3/s" ; :value 0.05 .
+:RequiredHead a :Parameter ; rdfs:label "Напор"@ru ; :unit "m" ; :value 30.0 .
+:BeamLength a :Parameter ; rdfs:label "Длина балки"@ru ; :unit "m" ; :value 2.0 .
+:DistributedLoad a :Parameter ; rdfs:label "Нагрузка"@ru ; :unit "N/m" ; :value 1500.0 .
+
+:PumpResult a :Result ; rdfs:label "Результат подбора насоса"@ru ; :conclusion "Насос выбран по заданным параметрам."@ru .
+:StressResult a :Result ; rdfs:label "Результат расчёта"@ru ; :conclusion "Напряжения не превышают допуска."@ru .
